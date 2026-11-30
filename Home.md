@@ -43,14 +43,14 @@ If Jessica (or Teresa) requests technical support to deploy an update outside of
 ### Deployment process
 
 * Navigate to the interledger.org-v5 repository: https://github.com/interledger/interledger.org-v5 
-* Open a draft PR from staging → main. This PR is for reviewing the changes that would be included in the production deployment; do not merge it.
-* Share the diff for src/content and src/config with Jessica (or Teresa) and get explicit approval before proceeding.
-* Once approved, copy the full commit SHA for the current staging HEAD. staging is our default working branch and should contain the latest code intended for deployment.
-* Navigate to the Force Reset GitHub Action: https://github.com/interledger/interledger.org-v5/actions/workflows/reset.yml
-* Select Run workflow.
+* Open a draft PR from `staging` → `main`. This PR is for reviewing the changes that would be included in the production deployment; do not merge it.
+* Share the relevant file diffs with Jessica (or Teresa) and get explicit approval before proceeding.
+* Once approved, copy the full commit SHA for the current `staging` HEAD. `staging` is our default working branch and should contain the latest code intended for deployment.
+* Navigate to the `Force Reset` GitHub Action: https://github.com/interledger/interledger.org-v5/actions/workflows/reset.yml
+* Select `Run workflow`.
 * Leave `Use workflow from` set to `staging`.
-* Paste the full commit SHA into `Commit SHA` to publish.
-* Select `production` as the target environment.
+* Paste the full commit SHA into `Commit SHA to publish`.
+* Select `production` as the `Target environment`.
 * Select `Run workflow` to start the deployment.
 * The production deployment requires approval from a second team member. This should be accessible via GitHub Actions and team members should also receive an email. Once approved, monitor the GitHub Action and confirm that the workflow completes successfully.
 
