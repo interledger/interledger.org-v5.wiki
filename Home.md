@@ -23,3 +23,46 @@ This wiki focuses on **content creation and site building**. For infrastructure,
 - **[Local Development Guide for Strapi](https://github.com/interledger/interledger.org-v5/blob/main/cms/README.md)**: Setting up Strapi local environment
 - **[CSS Architecture](https://github.com/interledger/interledger.org-v5/blob/main/src/styles/README.md)**: Tailwind CSS v4 structured with a modular, layered approach for maintainability.
 - **[Copilot Instructions](https://github.com/interledger/interledger.org-v5/blob/main/.github/copilot-instructions.md)**: Complete infrastructure reference for AI assistance
+
+## Production Deployment
+
+Anyone on the Tech team with the appropriate GitHub access should be able to deploy updates to production on interledger.org.
+
+Production updates are normally handled by the Frontend team as part of our regular bi-weekly release cadence. However, there may occasionally be time-sensitive changes that need to go live outside of this schedule.
+
+### Before making a production update
+
+Production deployments should not be made without a final content review. Comms should always provide final approval for content changes (i.e. either Jessica or Teresa in Jessica's absence). This includes changes within:
+
+* `src/content` (Note: content files with draft: true in the frontmatter don’t go live and don’t need content approval for a release)
+* `src/config`
+* `src/data/ui.ts`
+
+If Jessica (or Teresa) requests technical support to deploy an update outside of the normal release cadence, follow the process below.
+
+### Deployment process
+
+* Navigate to the interledger.org-v5 repository: https://github.com/interledger/interledger.org-v5 
+* Open a draft PR from staging → main. This PR is for reviewing the changes that would be included in the production deployment; do not merge it.
+* Share the diff for src/content and src/config with Jessica (or Teresa) and get explicit approval before proceeding.
+* Once approved, copy the full commit SHA for the current staging HEAD. staging is our default working branch and should contain the latest code intended for deployment.
+* Navigate to the Force Reset GitHub Action: https://github.com/interledger/interledger.org-v5/actions/workflows/reset.yml
+* Select Run workflow.
+* Leave `Use workflow from` set to `staging`.
+* Paste the full commit SHA into `Commit SHA` to publish.
+* Select `production` as the target environment.
+* Select `Run workflow` to start the deployment.
+* The production deployment requires approval from a second team member. This should be accessible via GitHub Actions and team members should also receive an email. Once approved, monitor the GitHub Action and confirm that the workflow completes successfully.
+
+### Verify the deployment
+
+Netlify should take approximately 10 minutes to rebuild and deploy the website.
+
+If you have Netlify access, you can monitor the deployment there. Otherwise, wait for the build to complete and then check interledger.org directly.
+
+Confirm that:
+
+* the requested changes are visible;
+* the affected pages are rendering correctly; and
+* no unintended content changes have been included.
+* ensure the website is still live
